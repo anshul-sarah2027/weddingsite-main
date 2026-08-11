@@ -95,7 +95,7 @@ export function TimelineEventStop({ event, index, isLast }: TimelineEventStopPro
             </p>
           )}
 
-          <p className="font-heading mx-auto mt-4 max-w-md text-base leading-[1.85] text-forest/85 md:mx-0 md:text-lg">
+          <p className="font-heading mx-auto mt-4 max-w-md whitespace-pre-line text-base leading-[1.85] text-forest/85 md:mx-0 md:text-lg">
             {event.description}
           </p>
 

@@ -122,7 +122,7 @@ export const weddingWeekendTimeline: TimelineDay[] = [
         name: "After Party",
         poeticTitle: "Nightcap",
         description:
-          "For those who have decided that sleep is a tomorrow problem. There will be music, there will be questionable dance moves, and there is a very real chance someone's uncle steals the show. Enter at your own risk.",
+          "For those who have decided that sleep is a tomorrow problem. There will be music, there will be questionable dance moves, and there is a very real chance someone's uncle steals the show. Enter at your own risk.\nWe love your little ones, but we kindly ask that our After Party be an adults-only celebration.",
         venue: "Banquet Hall",
         illustration: `${T}/AfterParty.png`,
       },
