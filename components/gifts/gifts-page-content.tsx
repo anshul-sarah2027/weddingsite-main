@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { FadeIn } from "@/components/animations/fade-in";
 import { Container } from "@/components/layout/container";
 import { IMAGES } from "@/constants/images";
@@ -23,7 +24,100 @@ const PAYMENT_LINKS = [
     logo: IMAGES.logo.revolut,
     logoAlt: "Revolut logo",
   },
+  {
+    label: "UPI",
+    copyValue: "9916929560",
+    display: "9916929560",
+    logo: IMAGES.logo.upi,
+    logoAlt: "UPI logo",
+  },
 ] as const;
+
+function PaymentCard({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <span className="group flex items-center gap-4 rounded-sm border border-[#B59A63]/25 bg-[rgba(255,252,247,0.88)] px-4 py-3.5 text-left transition-[border-color,box-shadow] hover:border-[#B59A63]/45 hover:shadow-[0_10px_28px_rgba(47,58,46,0.06)] md:px-5 md:py-4">
+      {children}
+    </span>
+  );
+}
+
+function PaymentInner({
+  logo,
+  logoAlt,
+  label,
+  display,
+}: {
+  logo: string;
+  logoAlt: string;
+  label: string;
+  display: string;
+}) {
+  return (
+    <>
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-sm bg-white/90 ring-1 ring-forest/8">
+        <Image
+          src={logo}
+          alt={logoAlt}
+          width={28}
+          height={28}
+          unoptimized
+          className="h-7 w-7 object-contain"
+        />
+      </span>
+      <span className="min-w-0">
+        <span className="font-heading block text-[0.7rem] tracking-[0.16em] text-[#2F3A2E]/50 uppercase">
+          {label}
+        </span>
+        <span className="font-heading mt-1 block text-base text-[#B59A63] underline decoration-[#B59A63]/40 underline-offset-[5px] transition-colors group-hover:text-[#2F3A2E] group-hover:decoration-[#2F3A2E]/35 md:text-lg">
+          {display}
+        </span>
+      </span>
+    </>
+  );
+}
+
+function CopyablePayment({
+  copyValue,
+  logo,
+  logoAlt,
+  label,
+  display,
+}: {
+  copyValue: string;
+  logo: string;
+  logoAlt: string;
+  label: string;
+  display: string;
+}) {
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(copyValue);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <button type="button" onClick={copy} className="w-full">
+      <PaymentCard>
+        <PaymentInner
+          logo={logo}
+          logoAlt={logoAlt}
+          label={copied ? "Copied" : label}
+          display={display}
+        />
+      </PaymentCard>
+    </button>
+  );
+}
 
 export function GiftsPageContent() {
   return (
@@ -71,34 +165,34 @@ export function GiftsPageContent() {
           </p>
 
           <div className="mx-auto mt-10 flex w-full max-w-md flex-col gap-4 md:mt-12">
-            {PAYMENT_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-4 rounded-sm border border-[#B59A63]/25 bg-[rgba(255,252,247,0.88)] px-4 py-3.5 text-left transition-[border-color,box-shadow] hover:border-[#B59A63]/45 hover:shadow-[0_10px_28px_rgba(47,58,46,0.06)] md:px-5 md:py-4"
-              >
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-sm bg-white/90 ring-1 ring-forest/8">
-                  <Image
-                    src={link.logo}
-                    alt={link.logoAlt}
-                    width={28}
-                    height={28}
-                    unoptimized
-                    className="h-7 w-7 object-contain"
-                  />
-                </span>
-                <span className="min-w-0">
-                  <span className="font-heading block text-[0.7rem] tracking-[0.16em] text-[#2F3A2E]/50 uppercase">
-                    {link.label}
-                  </span>
-                  <span className="font-heading mt-1 block text-base text-[#B59A63] underline decoration-[#B59A63]/40 underline-offset-[5px] transition-colors group-hover:text-[#2F3A2E] group-hover:decoration-[#2F3A2E]/35 md:text-lg">
-                    {link.display}
-                  </span>
-                </span>
-              </a>
-            ))}
+            {PAYMENT_LINKS.map((link) =>
+              "href" in link ? (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <PaymentCard>
+                    <PaymentInner
+                      logo={link.logo}
+                      logoAlt={link.logoAlt}
+                      label={link.label}
+                      display={link.display}
+                    />
+                  </PaymentCard>
+                </a>
+              ) : (
+                <CopyablePayment
+                  key={link.copyValue}
+                  copyValue={link.copyValue}
+                  logo={link.logo}
+                  logoAlt={link.logoAlt}
+                  label={link.label}
+                  display={link.display}
+                />
+              ),
+            )}
           </div>
         </FadeIn>
 

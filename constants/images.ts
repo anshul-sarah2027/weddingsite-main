@@ -20,6 +20,7 @@ export const IMAGES = {
     main: "/logo/mainLogo.png",
     paypal: "/logos/paypal.svg",
     revolut: "/logos/revolut.svg",
+    upi: "/logos/upi.png",
     whatsapp: "/logos/whatsapp.svg",
   },
   decor: {
