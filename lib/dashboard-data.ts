@@ -47,6 +47,19 @@ function sanitizeSearch(raw: string) {
   return raw.replace(/[%_,.()"'\\]/g, " ").replace(/\s+/g, " ").trim();
 }
 
+function rsvpMatchesSearch(row: RsvpRow, needle: string) {
+  const fields = [
+    row.full_name,
+    row.email,
+    row.phone,
+    row.allergies,
+    row.notes,
+    ...(row.guest_names ?? []),
+  ];
+
+  return fields.some((value) => value?.toLowerCase().includes(needle));
+}
+
 /** Full wedding totals — never based on the current page */
 export async function fetchRsvpStats(): Promise<{
   stats: RsvpStats;
@@ -192,10 +205,31 @@ export async function fetchRsvpsPage(options: {
     }
 
     if (search) {
-      const pattern = `"%${search}%"`;
-      queryBuilder = queryBuilder.or(
-        `full_name.ilike.${pattern},email.ilike.${pattern},phone.ilike.${pattern},allergies.ilike.${pattern},notes.ilike.${pattern}`,
+      const { data, error } = await queryBuilder;
+
+      if (error) {
+        console.error("[fetchRsvpsPage]", error.message);
+        return {
+          rows: [],
+          matchedCount: 0,
+          page,
+          pageSize,
+          error: "Could not load this page of RSVPs.",
+        };
+      }
+
+      const needle = search.toLowerCase();
+      const matched = ((data ?? []) as RsvpRow[]).filter((row) =>
+        rsvpMatchesSearch(row, needle),
       );
+
+      return {
+        rows: matched.slice(from, to),
+        matchedCount: matched.length,
+        page,
+        pageSize,
+        error: null,
+      };
     }
 
     const { data, error, count } = await queryBuilder.range(from, to);

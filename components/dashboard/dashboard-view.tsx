@@ -643,7 +643,7 @@ export function DashboardView({
                   setQuery(event.target.value);
                   setPage(1);
                 }}
-                placeholder="Search names…"
+                placeholder="Search all guests…"
                 className="font-heading h-10 w-full rounded-sm border border-forest/12 bg-[#FFFCFA]/90 pr-3 pl-9 text-sm text-[#2F3A2E] outline-none placeholder:text-[#2F3A2E]/35 focus:border-[#B59A63]/45"
               />
             </div>
