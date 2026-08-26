@@ -443,7 +443,7 @@ export const weddingShoppingGroups: ShoppingGroup[] = [
     items: [
       {
         name: "Kasavu Mundu (Men)",
-        note: "Kasavu Kada (Fort Kochi — no website, visit in person), also at Seematti, Jayalakshmi Silks, Kalyan Silks, Pothys.",
+        note: "Kasavu Kada (Fort Kochi — no website, visit in person), also at Seematti, Jayalakshmi Silks, Kalyan Silks, Pothys, Ramraj",
       },
     ],
   },
