@@ -49,7 +49,7 @@ export const dressCodeEvents: DressCodeEvent[] = [
     id: "muhurtham",
     name: "Muhurtham",
     poeticTitle: "Where the Backwaters Turn to Gold",
-    appliesToNote: "Same dress code/outfit for Upanayanam and Kashi Yatra.",
+    appliesToNote: "Same dress code/outfit for Gowri Pooja and Kashi Yatra.",
     description:
       "For women, sarees only, in pastel pink, blush pink, dusty lilac, lavender, or powder blue. We kindly ask women to avoid gold or black. For men, kurta, veshti, or mundu, in gold or cream tones.",
     images: [
@@ -92,8 +92,8 @@ export const timelineEventsWithDressCode = new Set([
   "nichayathartham",
   "baraat",
   "sangeet",
-  "upanayanam",
   "kashi-yatra",
+  "gowri-pooja",
   "muhurtham",
   "reception",
 ]);
@@ -106,8 +106,8 @@ export const timelineToDressCodeId: Record<string, string> = {
   nichayathartham: "nichayathartam",
   baraat: "baraat-sangeet",
   sangeet: "baraat-sangeet",
-  upanayanam: "muhurtham",
   "kashi-yatra": "muhurtham",
+  "gowri-pooja": "muhurtham",
   muhurtham: "muhurtham",
   reception: "reception",
 };

@@ -236,7 +236,7 @@ function DressCodeChapter({
             <p className="font-editorial text-editorial mt-5 text-base md:text-lg">
               Same dress code/outfit for{" "}
               <span className="font-heading font-bold text-[#2F3A2E]">
-                Upanayanam
+                Gowri Pooja
               </span>{" "}
               and{" "}
               <span className="font-heading font-bold text-[#2F3A2E]">

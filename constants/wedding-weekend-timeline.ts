@@ -60,22 +60,22 @@ export const weddingWeekendTimeline: TimelineDay[] = [
     label: "SUNDAY • 31 JANUARY 2027",
     events: [
       {
-        id: "upanayanam",
-        time: "7:30 AM",
-        name: "Upanayanam",
-        description:
-          "A sacred thread ceremony traditionally performed for the groom. Anshul will be presented with a sacred thread worn across the shoulder, marking a rite of passage into a new stage of life and the responsibilities that come with it. It is a quieter and more reflective ceremony rooted in generations of family tradition.",
-        venue: "Tea Lawn",
-        illustration: `${T}/Upanayanam.png`,
-      },
-      {
         id: "kashi-yatra",
-        time: "8:30 AM",
+        time: "7:30 AM",
         name: "Kashi Yatra",
         description:
           "In a playful nod to tradition, the groom pretends to abandon married life altogether in favour of a pilgrimage to Kashi in pursuit of higher wisdom, only to be talked out of it by the bride's family, who convince him that a life of love is the better path after all. It is a small piece of theatre, equal parts humour and heritage, and always a crowd favourite.",
         venue: "Tea Lawn",
         illustration: `${T}/KaashiYatra.png`,
+      },
+      {
+        id: "gowri-pooja",
+        time: "8:15 AM",
+        name: "Gowri Pooja",
+        description:
+          "A sacred pre-wedding ritual seeking the blessings of Goddess Gowri for purity, prosperity, strength, and a blissful married life. As the bride begins this beautiful new chapter, may she be blessed with love, happiness and peace.",
+        venue: "Tea Lawn",
+        illustration: `${T}/GowriPooja.jpg`,
       },
       {
         id: "muhurtham",
