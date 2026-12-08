@@ -13,7 +13,7 @@ export const weddingWeekendTimeline: TimelineDay[] = [
         name: "Nichayathartam",
         description:
           "Our celebrations begin with the traditional engagement ceremony featuring the exchange of rings, traditional gifts, and the reading of the Lagna Patrika (wedding agreement) by the priest.",
-        venue: "Banquet Hall",
+        venue: "Vembanad Lawn",
         illustration: `${T}/Nichayathartham.png`,
       },
       {
@@ -94,7 +94,7 @@ export const weddingWeekendTimeline: TimelineDay[] = [
         name: "Sadhya Lunch",
         description:
           "Following the Muhurtham, the celebrations move to the table for Sadhya, Kerala's traditional feast, served the way it has been for generations, on a banana leaf, with dish after dish arriving in careful sequence. It is less a meal than an experience, sweet, spicy, tangy and comforting all at once, and a proper introduction to Kerala on a plate. Come with an appetite, because this is a lunch meant to be savoured slowly, surrounded by the people who made the morning's ceremony so meaningful.",
-        venue: "Ettukettu Restaurant",
+        venue: "Vembanad Lawn",
         illustration: `${T}/SadyaLunch.png`,
       },
       {
